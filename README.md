@@ -1,7 +1,10 @@
 # ohms.js
 
-This is the **3DH Lab development fork**. See [fork maintenance and contribution
-notes](FORK.md), including the focused upstream proposal and planned work.
+The **3D Humanities Lab** fork adds [timed transcript navigation](#timed-transcript-navigation)
+for native audio and video. [Try the synthetic demo](#development-checks),
+[see a screenshot](docs/transcript-follow.png) or review the
+[upstream proposal](https://github.com/omeka/ohms.js/pull/1).
+See [fork notes](FORK.md) for maintenance and attribution.
 
 ohms.js is a Javascript-based viewer for [Oral History Metadata Synchronizer (OHMS)](https://www.oralhistoryonline.org)
 XML files.
@@ -43,18 +46,23 @@ navigation. Speaker labeling and transcript editing are outside this feature.
 
 ## Development checks
 
-With Node.js installed:
+Use Node.js 24 and npm from the repository root. These development dependencies
+support browser tests. The demo itself uses only Node.js.
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npx playwright install chromium firefox webkit
 npm test
 ```
 
-The browser tests use generated tones and text plus a small synthetic video, and
-block remote requests. To try the audio example locally, run `npm run demo` and
-open the printed localhost URL. The example contains no recorded speech. See
-[fixture provenance](tests/fixtures/README.md).
+The tests run in Chromium, Firefox and WebKit. To check one engine on macOS or
+Linux, use `PLAYWRIGHT_BROWSERS=firefox npm test`. Browser tests block remote
+requests and use [synthetic fixtures](tests/fixtures/README.md).
+
+For the demo, run `npm run demo` and open the printed loopback URL. The example
+uses generated text and a tone. Focus a passage, press Enter to seek, then
+Space to start or pause. Scroll while listening and choose **Return to playback**
+to find the current passage again. Press Control-C in the terminal to stop the server.
 
 ## Cross-origin files and CORS
 
